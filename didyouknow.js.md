@@ -15,20 +15,16 @@ String-array of hints.
 ### currentHintIndex \<Number>
 Index of the `hints`-array item that is currently rendered.
 
-### constructor()
-* presentationNode \<HTMLElement> 
-* didYouKnows \<Array> optional, default `[]`
+### constructor(presentationNode, didYouKnows)
+* presentationNode \<HTMLElement> element where a hint shall be renderend on
+* didYouKnows \<Array of Strings> hint texts
 
 ### printRandomHint()
-* (no arguments)
-
 Renders a random item of the `hints`-array on the `presentationNode` element. For this the `innerHTML` of the node is set to the hint-string. (This means, hints may contain HTML tags such as `<b>` or `<i>`.
 
 No return value.
 
 ### printNextHint()
-* (no arguments)
-
 Increases the `currentHintIndex` by one, renders the corresponding item of the `hints`-array on the `presentationNode` element.
 
 No return value.
