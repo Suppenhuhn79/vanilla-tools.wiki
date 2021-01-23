@@ -7,7 +7,7 @@ Holds hints and renders them on a page element.
 ## Interface
 
 ### presentationNode \<HTMLElement>
-Document element where a hint is rendered on, set as innerHTML.
+Document element where a hint is rendered on.
 
 ### hints \<Array>
 String-array of hints.
@@ -22,9 +22,13 @@ Index of the `hints`-array item that is currently rendered.
 ### printRandomHint()
 * (no arguments)
 
-Renders a random item of the `hints`-array on the `presentationNode` element.
+Renders a random item of the `hints`-array on the `presentationNode` element. For this the `innerHTML` of the node is set to the hint-string. (This means, hints may contain HTML tags such as `<b>` or `<i>`.
+
+No return value.
 
 ### printNextHint()
 * (no arguments)
 
 Increases the `currentHintIndex` by one, renders the corresponding item of the `hints`-array on the `presentationNode` element.
+
+No return value.
