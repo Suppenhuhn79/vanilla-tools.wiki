@@ -1,0 +1,1 @@
+# pageSnippets namespace
