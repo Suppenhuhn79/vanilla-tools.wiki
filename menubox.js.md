@@ -24,15 +24,13 @@ No return value.
 
 ## Interface
 
-### id \<String>
-Identifier of the menubox.
-
-### htmlEmement \<HTMLDivElement>
-Element containing the menubox HTML.
+### _Fields_
+* `id` \<String> identifier of the menubox
+* `htmlEmement` \<HTMLDivElement> element containing the menubox HTML
 
 ### constructor(id, menuJson)
 * id \<String> identifier of that menubox.
-* menuJson (See `buildMenuItems()`)
+* menuJson \<JSON> with a simple menu definiton or \<Array> with complex menu definition. See [Menu Defintion](https://github.com/Suppenhuhn79/vanilla-tools/wiki/menubox.js-%7C-Menu-Definition)
 
 ### buildMenuItems(menuItems)
 * menuItems \<JSON> with a simple menu definiton or \<Array> with complex menu items definition. See [Menu Defintion](https://github.com/Suppenhuhn79/vanilla-tools/wiki/menubox.js-%7C-Menu-Definition)
