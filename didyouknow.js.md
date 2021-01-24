@@ -6,18 +6,15 @@ Holds hints and renders them on a page element.
 
 ## Interface
 
-### presentationNode \<HTMLElement>
-Document element where a hint is rendered on.
+### _Fields_
 
-### hints \<Array>
-String-array of hints.
-
-### currentHintIndex \<Number>
-Index of the `hints`-array item that is currently rendered.
+* `presentationNode` \<HTMLElement> document element where a hint is rendered on.
+* `hints` \<Array> string-array of hints.
+* `currentHintIndex` \<Number> index of the `hints`-array item that is currently rendered.
 
 ### constructor(presentationNode, didYouKnows)
-* presentationNode \<HTMLElement> element where a hint shall be renderend on
-* didYouKnows \<Array of Strings> hint texts
+* `presentationNode` \<HTMLElement> element where a hint shall be renderend on
+* `didYouKnows` \<Array of Strings> hint texts
 
 ### printRandomHint()
 Renders a random item of the `hints`-array on the `presentationNode` element. For this the `innerHTML` of the node is set to the hint-string. (This means, hints may contain HTML tags such as `<b>` or `<i>`.
