@@ -32,10 +32,10 @@ Element containing the menubox HTML.
 
 ### constructor(id, menuJson)
 * id \<String> identifier of that menubox.
-* menuJson\<JSON> or \<Array> definition of the menu. See ** TODO **
+* menuJson (See `buildMenuItems()`)
 
 ### buildMenuItems(menuItems)
-* menuItems \<JSON> or \<Array> definition of the menu items. See ** TODO **
+* menuItems \<JSON> with a simple menu definiton or \<Array> with complex menu items definition. See [Menu Defintion](https://github.com/Suppenhuhn79/vanilla-tools/wiki/menubox.js-%7C-Menu-Definition)
 
 Menu items are build when constructing a new instance. If you need to modify the items afterwards, here's the function.
 
