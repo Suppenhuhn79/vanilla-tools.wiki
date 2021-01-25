@@ -10,21 +10,24 @@ Functions for fetching or providing files.
 
 Generates a file (plain text) and pops up a "download file" dialog in the users browser, so the user can save the `data` to his device.
 
-### requestClientFile(clickEvent, callback)
-* `clickEvent` \<MouseEvent>
-* `callback` \<Function>()
+### requestClientFile(clickEvent)
+* `clickEvent` \<MouseEvent> required to initiate the "open file" dialog
 
-### fetchServerFile(url, callback, autoRecognizeDataType)
+Pops up the browser's native "open file" dialog, so asks the user to upload a file.
+
+Returns a \<Promise> with a \<ProgressEvent>. The file content is the `<ProgressEvent>.target.result`.
+
+### fetchServerFile(url, autoRecognizeDataType)
 * `url` \<String> URL of file to be fetched
-* `callback` \<Function> is called after the file has been fetched
-* `autoRecognizeDataType` \<Boolean> if `true` (default) the file content will be compiled into a specific object for the callback-result:
+* `autoRecognizeDataType` \<Boolean> if `true` (default) the file content will be compiled into an object.
+
+Fetches a file on the sever.
+
+Resturns a \<Promise>
+* on success: an object corresponding to the file type
   * a JSON object (for ".json"-files),
   * a `DOMParser` instance (for ".xml"-files),
-  * a string (for any files or on `autoRecognizeDataType=false`)
-
-Fetches a file on the sever and provides its content to the callback function.
-
-No return value. Calls `callback` with these arguments:
-* `url` \<String> URL of fetched file (fetchServerFile() uses async methods, so when fetching multiple files, they do not necessarily callback in original order)
-* `result` \<Object> on success, this is the file data as a corresponding object, or the response text of the HTTP get, if an error occured
-* `error` \<Error> if an error occurred while getting the file (HTTP response code is not `200`), a `ReferenceError` is given. If the file content could not be compiled as required data format, a `SyntaxError` is given. On success, this is `null`.
+  * a string (for any other files or on `autoRecognizeDataType=false`)
+* on error: the specific error
+  * a `ReferenceError` if an error occurred while getting the file (HTTP response code is not `200`)
+  * a `SyntaxError` if the file content could not be compiled as required data format
