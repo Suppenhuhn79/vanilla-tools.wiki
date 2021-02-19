@@ -4,9 +4,10 @@ Functions for fetching or providing files.
 
 ***
 
-### offerFileToClient(filename, data)
+### offerFileToClient(filename, data, type)
 * `filename` \<String> name of the file to be created. Invalid charactes (not `A-Z` `0-9` `-` `_` `.` and whitespace) will be removed.
 * `data` \<String> files content
+* `type` \<String> MIME-Type of the file, default `"text\plain"` for plain text files.
 
 Generates a file (plain text) and pops up a "download file" dialog in the users browser, so the user can save the `data` to his device.
 
@@ -22,6 +23,8 @@ Returns a \<Promise> with a \<ProgressEvent>. The file content is the `<Progress
 * `autoRecognizeDataType` \<Boolean> if `true` (default) the file content will be compiled into an object.
 
 Fetches a file on the sever.
+
+Uses a cachebuster to force fetching the file from server instead using the browser cache. This can be switched off by setting `fileIo.fetchForceReload = false;`. Cachebuster is, to append a query selector to the file URL.
 
 Resturns a \<Promise>
 * on success: an object corresponding to the file type
