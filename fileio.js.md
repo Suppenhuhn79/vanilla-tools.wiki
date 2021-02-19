@@ -7,7 +7,7 @@ Functions for fetching or providing files.
 ### offerFileToClient(filename, data, type)
 * `filename` \<String> name of the file to be created. Invalid charactes (not `A-Z` `0-9` `-` `_` `.` and whitespace) will be removed.
 * `data` \<String> files content
-* `type` \<String> MIME-Type of the file, default `"text\plain"` for plain text files.
+* `type` \<String> MIME-Type of the file, default `"text/plain"` for plain text files.
 
 Generates a file (plain text) and pops up a "download file" dialog in the users browser, so the user can save the `data` to his device.
 
