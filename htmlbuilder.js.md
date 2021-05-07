@@ -26,6 +26,30 @@ No return value.
 
 
 ### dataToElements (object, elementRoot)
+* `object <Object>` JSON object containing data
+* `elementRoot <HTMLElement>` element to set data (default is `document.body`)
+
+Writes data given in `object` to the corresponding HTML elements. In order to receive object data, an element must have a `data-value-key`-attribute. By default the data will be writte to the elements `value`. Any other attribute (as `checked` with checkboxes), this ca be set via the `data-value-attribute`-attribute.
+
+> Example
+> ```
+> <div id="data">
+>   <input type="text" id="name" data-value-key="customer.name" />
+>   <input type="checkbox" id="commercial" data-value-key="customer.commercial" data-value-attribute="checked" />
+> </div>
+> ```
+>
+> ```
+> let data = {
+>  "customer": {
+>    "name": "Bob",
+>    "commercial": true
+>  }
+> };
+> htmlBuilder.dataToElements(data, document.getElementById("data"));
+> ```
+
+No return value.
 
 
 ### newElement (nodeDefinition, ...attributes)
