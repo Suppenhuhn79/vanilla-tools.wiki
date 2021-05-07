@@ -8,7 +8,7 @@
 
 Adjusts an element to the bounding rect of another element. The adjustment definition is given in natural words that are
 * for the horizontal adjustment: *start* | *end* , *left* | *center* | *right*
-* for the vertical adjustment: *above*  |*below* , *top* | *middle* | *bottom*
+* for the vertical adjustment: *above* | *below* , *top* | *middle* | *bottom*
 
 No return value.
 
@@ -65,7 +65,18 @@ Creates a new HTML element of the given tag with attributes and/or content.
 Returns a `HTMLElement`of the specific type.
 
 
-### removeNodesByQuerySelectors (querySelectors, rootNode = document)
+### removeNodesByQuerySelectors (querySelectors, rootNode)
+* `querySelectors <Array of Strings>` query selectors
+* `rootNode <HTMLElement>` root element (default: `document`)
 
+Removes all elements matching any of the provided query selectors.
+
+No return value.
 
 ### removeClasses (classes, rootNode = document)
+* `classes<Array of Strings>` CSS class names
+* `rootNode <HTMLElement>` root element (default: `document`)
+
+Removes from all elemens of (including) `rootNode` all provided CSS classes.
+
+No return value.
