@@ -1,15 +1,37 @@
 # htmlBuilder namespace
 
-adjust = function (element, anchorElement, adjustment = "below bottom, start left")
 
-clear = function (element)
+### adjust (element, anchorElement, adjustment)
+* `element <HTMLElement>` element to be adjusted
+* `anchorElement <HTMLElement>` reference element to adjust at
+* `adjustment <String>` adjustment definition, default `"below bottom, start left"`
 
-dataFromElements = function (object, elementRoot)
+Adjusts an element to the bounding rect of another element. The adjustment definition is given in natural words that are
+* for the horizontal adjustment: *start* / *end* , *left* / *center* / *right*
+* for the vertical adjustment: *top* / *bottom* , *above* / *middle / *below*
 
-dataToElements = function (object, elementRoot)
+No return value.
 
-newElement = function (nodeDefinition, ...attributes)
 
-removeNodesByQuerySelectors = function (querySelectors, rootNode = document)
+### clear (element)
 
-removeClasses = function (classes, rootNode = document)
+* `element <HTMLElement>`
+
+Removes all child nodes of the `element`.
+
+No return value.
+
+
+### dataFromElements (object, elementRoot)
+
+
+### dataToElements (object, elementRoot)
+
+
+### newElement (nodeDefinition, ...attributes)
+
+
+### removeNodesByQuerySelectors (querySelectors, rootNode = document)
+
+
+### removeClasses (classes, rootNode = document)
