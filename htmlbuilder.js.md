@@ -54,7 +54,7 @@ No return value.
 
 ### newElement (nodeDefinition, ...attributes)
 
-* `nodeDefinition <String>` definition of the new node as a kind of queryselector (`tagName` `#id` `.class` where id and class are optional and you may dafine multiple classes).
+* `nodeDefinition <String>` definition of the new node as a kind of queryselector (`tagName` `#id` `.class` `[attribute="value"]` where id, class and attributes are optional and you may define multiple classes and attributes).
 * `...attributes <String|Number|Object|HTMLElement>` attributes or content of the new element.
 
 Creates a new HTML element of the given tag with attributes and/or content.
