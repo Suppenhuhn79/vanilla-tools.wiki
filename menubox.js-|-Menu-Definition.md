@@ -3,13 +3,12 @@
 Depending on your need for just a simple menu with some items or a more complex menu with multi select capatibility, custom rendered items and alike, you can use a simple or a complex menu definition structure.
 
 ## Simple menu definition
-With the simple menu definition you just set a key and a text for your menu items. For a separator, the text is `null`.
+With the simple menu definition you just set a key and a label for your menu items. For a separator, the label is `null`.
 ```json
 {
   "menuItemKey1": "menuItemText1",
   "menuItemKey2": "menuItemText2",
   "seperator1": null,
-  ...
   "menuItemKeyN": "menuItemTextN"
 }
 ```
@@ -24,18 +23,21 @@ With the complex menu definition you can give your menu a title, a specific CSS-
   "buttons": [
     {
       "key": "buttonKey",
-      "text": "buttonText"
+      "label": "buttonText"
     }
   ],
   "items": [
     {
-      "key": "menuItemKey",
-      "text": "menuItemText",
-      "selected": true,
-      "postrender": function(<HTMLDivElement>)
+      "key": "menuItemKey1",
+      "label": "menuItemText1",
+      "selected": true
     },
     {
       "separator": true
+    },
+    {
+      "key": "menuItemKeyN",
+      "label": "menuItemTextN"
     }
   ]
 }
@@ -49,6 +51,5 @@ With the complex menu definition you can give your menu a title, a specific CSS-
 `buttons` array of buttons for the menu (optional, but required for _multiselect_ menuboxes)
 
 `items` array of menu items.
-* `key` and `text` set the menu item key and text as in the simple menu definition
+* `key` and `label` set the menu item key and label as in the simple menu definition
 * `selected` sets the selection status (optional, default `false`)
-* `postrender` this function will be called after the menu item HTML element is created (optional, if this specific menu item needs a special treatment)
