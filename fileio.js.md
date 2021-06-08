@@ -4,12 +4,6 @@ Functions for fetching or providing files.
 
 ***
 
-## Interface
-
-### _Fields_
-
-* `fetchForceReload <Boolean>` if set to `true` (default), `fetchServerFile()` will use a "cache buster".
-
 ### offerFileToClient (filename, data, type)
 * `filename <String>` name of the file to be created. Invalid charactes (not `A-Z` `0-9` `-` `_` `.` and whitespace) will be removed.
 * `data <String>` files content
