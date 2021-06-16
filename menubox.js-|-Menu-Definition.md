@@ -15,11 +15,14 @@ With the simple menu definition you just set a key and a label for your menu ite
 
 ## Complex menu definition
 With the complex menu definition you can give your menu a title, a specific CSS-class, buttons and much more.
-```json
+```javascript
 {
   "title": "menuTitle",
-  "class": "popupmenu",
+  "css": "popupmenu",
   "multiselect": true,
+  "adjust": {
+    "height": [ "0px", "auto" ]
+  },
   "buttons": [
     {
       "key": "buttonKey",
@@ -33,20 +36,24 @@ With the complex menu definition you can give your menu a title, a specific CSS-
       "selected": true
     },
     {
-      "separator": true
+      "separator": {}
     },
     {
       "key": "menuItemKeyN",
-      "label": "menuItemTextN"
+      "label": "menuItemTextN",
+      "onclick": (clickEvent) => console.log(clickEvent)
     }
   ]
 }
 ```
+
 `title` gives the menu a title (optional)
 
-`class` sets a specific CSS-class for this MenuBox-instance (optional)
+`css` sets a specific CSS-classes (separate by space) for this MenuBox-instance (optional)
 
 `multiselect` sets whether multiple items can be selected or not. _Multiselect_ menuboxes do not automatically close when an item is selected, but they toggle the "selected"-status of the item. You will need at least one button to confim selection and close _multiselect_ menuboxes.
+
+`adjust` (optional)
 
 `buttons` array of buttons for the menu (optional, but required for _multiselect_ menuboxes)
 
