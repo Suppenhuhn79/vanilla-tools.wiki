@@ -47,16 +47,20 @@ With the complex menu definition you can give your menu a title, a specific CSS-
 }
 ```
 
-`title` gives the menu a title (optional)
+`title` (String) gives the menu a title (optional)
 
-`css` sets a specific CSS-classes (separate by space) for this MenuBox-instance (optional)
+`css` (String) sets a specific CSS-classes (separate by space) for this MenuBox-instance (optional)
 
-`multiselect` sets whether multiple items can be selected or not. _Multiselect_ menuboxes do not automatically close when an item is selected, but they toggle the "selected"-status of the item. You will need at least one button to confim selection and close _multiselect_ menuboxes.
+`multiselect` (Boolean) sets whether multiple items can be selected or not. _Multiselect_ menuboxes do not automatically close when an item is selected, but they toggle the "selected"-status of the item. You will need at least one button to confim selection and close _multiselect_ menuboxes.
 
 `adjust` (optional)
 
-`buttons` array of buttons for the menu (optional, but required for _multiselect_ menuboxes)
+`buttons` (Array) buttons for the menu (optional, but strongly recommended for _multiselect_ menuboxes)
 
-`items` array of menu items.
-* `key` and `label` set the menu item key and label as in the simple menu definition
-* `selected` sets the selection status (optional, default `false`)
+`items` (Array) menu items.
+* `key` and `label` (String) set the menu item key and label as in the simple menu definition
+* `selected` (Boolean) sets the selection status (optional, default `false`)
+* `enabled` (Boolean) sets whether the item can be selected or not
+* `icon` (String) URL to an image representing the items icon
+* `iconFontAwesome` (String)
+* `submenu` (Object) another menu-items definition that will be a submenu of this item
