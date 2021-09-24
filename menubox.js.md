@@ -6,6 +6,13 @@ Provides popup-menus.
 
 ## Static members
 
+```js
+	static EVENT_ID = "menubox";
+	static instances = {};
+	static hideAll(exceptFor = "")
+	static onMenuItemClick(clickEvent)
+```
+
 ### HideAll()
 Hides all menuboxes. This is called whenever
 (i) a menubox is popped up via `popup()` or `popupAt()` or
@@ -28,7 +35,7 @@ No return value.
 * `id` \<String> identifier of the menubox
 * `htmlEmement` \<HTMLDivElement> element containing the menubox HTML
 
-### constructor(id, menuJson)
+### constructor(id, menuJson, eventHandler, _parentMenubox)
 * id \<String> identifier of that menubox.
 * menuJson \<JSON> with a simple menu definiton or \<Array> with complex menu definition. See [Menu Defintion](https://github.com/Suppenhuhn79/vanilla-tools/wiki/menubox.js-%7C-Menu-Definition)
 
